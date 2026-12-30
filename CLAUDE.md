@@ -14,6 +14,8 @@ This is a standardized JSON schema and template project for documenting crew rep
 - `validate_crew_report.py` - Python validation script
 - `sample_report.json` - Example single report
 - `reports.json` - Example batch of reports
+- `sample_final_mission_summary.json` - Example final mission summary (`end_of_mission_report`)
+- `tests/` - Schema tests: `python -m unittest discover tests`
 
 ## Common Commands
 

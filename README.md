@@ -19,6 +19,7 @@ This project provides a universal JSON template (`crew-report-template.json`) fo
 Inspired by guidelines like the [International Guidelines and Standards for Space Analogs (IGSA)](https://analogstandards.space/), this template emphasizes flexibility for various mission types while ensuring key elements (e.g., health & safety, resource usage) are captured uniformly.
 
 ## Recent Changes
+- **Final Mission Summaries**: `end_of_mission_report` now has fields for everything crews put in a final mission summary: the mission plan, acknowledgements, an EVA table, GreenHab, engineering, astronomy and outreach summaries, a list of projects, and references. All are optional, so existing reports stay valid. See `sample_final_mission_summary.json`.
 - **Role-Specific Data (`role_specific_data`)**: New top-level field for typed, validated data specific to each report type. Replaces the pattern of stuffing role-specific fields into `metadata.custom`. The schema uses a discriminated union (`if/then` on `report_type`) so each report type has its own validated sub-schema with `additionalProperties: false`.
 - **Extended `report_type` Enum**: Replaced the generic report type with 13 MDRS-specific types using canonical long forms: `sol_summary`, `operations_report`, `greenhab_report`, `eva_report`, `eva_request`, `journalist_report`, `astronomy_report`, `photos_of_the_day`, `hso_checklist`, `science_report`, `end_of_mission_report`, `checkout_checklist`, `food_inventory`. Short aliases (e.g., `operations`, `greenhab`) are accepted by convention but the longer form is preferred for storage.
 - **Typed Sub-Schemas**: Each report type has a defined schema under `definitions` in `report_schema.json`, covering fields like rover readings (operations), watering times and harvests (greenhab), equipment check matrices (hso_checklist), food inventory categories, and more.
@@ -128,6 +129,30 @@ If validation fails, review the error messages and adjust your JSON to match the
 
 #### Why Validate?
 Validation ensures reports are consistent, making them suitable for automated tools like search engines, data aggregators, or analysis scripts. This aligns with the project's goal of enabling community-wide data processing for scientific insights.
+
+### Publishing a Final Mission Summary
+Use `report_type` `end_of_mission_report`. `sample_final_mission_summary.json` is a complete example with an invented crew.
+
+| Part of the summary | Where it goes |
+|---|---|
+| Full text, as the crew wrote it | `content` (always) |
+| Crew and their roles | `crew_members` |
+| First and last day | `mission_start_date`, `role_specific_data.mission_end_date` |
+| Mission plan | `role_specific_data.mission_plan` |
+| Mission description and outcome | `role_specific_data.mission_summary`, `objectives_met` |
+| EVA table | `role_specific_data.evas`; any narrative in `eva_summary` |
+| GreenHab, engineering, astronomy, outreach | `greenhab_summary`, `engineering_summary`, `astronomy_summary`, `outreach_summary` |
+| Research and other projects | `science_summary` for the overview, one item in `projects` for each project |
+| State of the station, advice for later crews | `operations_summary`, `facility_condition`, `lessons_learned`, `recommendations`, `crew_feedback` |
+| Acknowledgements and references | `acknowledgements`, `references` |
+| The original PDF or Word file, and figures | `metadata.attachments` |
+
+Older summaries often have only text. Put it in `content` and leave out `role_specific_data`: that is a valid report.
+
+### Tests
+```
+python -m unittest discover tests
+```
 
 ## Contributing
 We welcome contributions from the analog research community! Whether it's schema enhancements, new examples, or tool integrations:
