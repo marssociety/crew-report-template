@@ -266,7 +266,57 @@
         "facility_condition": { "type": "string", "description": "Condition of the facility at departure" },
         "recommendations": { "type": "string", "description": "Recommendations for future crews" },
         "lessons_learned": { "type": "string", "description": "Key lessons learned during the mission" },
-        "crew_feedback": { "type": "string", "description": "General crew feedback and comments" }
+        "crew_feedback": { "type": "string", "description": "General crew feedback and comments" },
+        "mission_end_date": { "type": "string", "format": "date-time", "description": "Last day of the mission. The first day is mission_start_date, in the envelope." },
+        "mission_plan": { "type": "string", "description": "What the crew set out to do: the mission's goals and objectives" },
+        "acknowledgements": { "type": "string", "description": "People and organizations the crew thanks" },
+        "evas": {
+          "type": "array",
+          "description": "Summary table of the mission's EVAs, one item per EVA. Waypoint-level detail belongs in each EVA report's eva_data.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "eva_number": { "type": "string", "description": "EVA number within the mission, e.g., '1' or '3a'" },
+              "sol": { "type": "integer", "description": "Sol the EVA took place on" },
+              "date": { "type": "string", "format": "date-time", "description": "Date of the EVA" },
+              "destinations": { "type": "string", "description": "Places visited" },
+              "purpose": { "type": "string", "description": "Purpose of the EVA" },
+              "participants": { "type": "array", "items": { "type": "string" }, "description": "Names of the crew members on the EVA" },
+              "activity_time": { "type": "string", "pattern": "^[0-9]+:[0-5][0-9]$", "description": "Walking and activity time, as h:mm" },
+              "total_time": { "type": "string", "pattern": "^[0-9]+:[0-5][0-9]$", "description": "Total time including driving, as h:mm" },
+              "walking_distance_km": { "type": "number", "minimum": 0, "description": "Distance walked, in kilometers" },
+              "total_distance_km": { "type": "number", "minimum": 0, "description": "Total distance including driving, in kilometers" },
+              "notes": { "type": "string" }
+            },
+            "required": ["eva_number"],
+            "additionalProperties": false
+          }
+        },
+        "eva_summary": { "type": "string", "description": "Narrative summary of the mission's EVAs" },
+        "greenhab_summary": { "type": "string", "description": "Summary of GreenHab activities" },
+        "engineering_summary": { "type": "string", "description": "Summary of engineering work, repairs and improvements" },
+        "astronomy_summary": { "type": "string", "description": "Summary of astronomy work" },
+        "outreach_summary": { "type": "string", "description": "Summary of education, media and outreach work" },
+        "projects": {
+          "type": "array",
+          "description": "The crew's projects, one item per project",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string", "description": "Project title" },
+              "category": { "type": "string", "description": "Free string, e.g., research, engineering, outreach" },
+              "authors": { "type": "array", "items": { "type": "string" }, "description": "Names of the people responsible for the project" },
+              "collaborators": { "type": "array", "items": { "type": "string" }, "description": "People or organizations outside the crew" },
+              "objectives": { "type": "string", "description": "What the project set out to do" },
+              "description": { "type": "string", "description": "Methods and activities" },
+              "results": { "type": "string", "description": "Results at the end of the mission" },
+              "future_work": { "type": "string", "description": "Work still to do, including planned publications" }
+            },
+            "required": ["title"],
+            "additionalProperties": false
+          }
+        },
+        "references": { "type": "array", "items": { "type": "string" }, "description": "Works cited, one per item" }
       },
       "additionalProperties": false
     },
